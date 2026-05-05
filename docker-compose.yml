@@ -1,12 +1,10 @@
-version: "3.8"
-
 services:
 
   mongo:
     image: mongo
     container_name: mongodb_container
     ports:
-      - "27017:27017"
+      - "27018:27017"
     volumes:
       - mongo-data:/data/db
     restart: unless-stopped
@@ -32,4 +30,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  mongo-data:
+  mongo-data:
