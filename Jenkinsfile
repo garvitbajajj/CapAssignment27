@@ -17,32 +17,36 @@ pipeline {
         stage('Stop Old Containers') {
             steps {
                 echo 'Stopping any existing containers...'
-                bat 'docker compose down --remove-orphans || exit 0'
+                sh 'docker compose down --remove-orphans || true'
             }
         }
 
         stage('Build & Start Containers') {
             steps {
                 echo 'Building and starting Docker containers...'
-                bat 'docker compose up --build -d'
+                sh 'docker compose up --build -d'
             }
         }
 
         stage('Verify') {
             steps {
                 echo 'Verifying containers are running...'
-                bat 'docker compose ps'
+                sh 'docker compose ps'
             }
         }
     }
 
     post {
         success {
-            echo 'Pipeline succeeded! App is running at http://localhost:5173'
+            echo 'Pipeline succeeded!'
+
+            sh 'docker compose ps'
         }
+
         failure {
             echo 'Pipeline failed. Check logs above.'
-            bat 'docker compose logs || exit 0'
+
+            sh 'docker compose logs || true'
         }
     }
 }
