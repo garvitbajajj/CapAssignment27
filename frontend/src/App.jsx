@@ -23,7 +23,7 @@ function App() {
 
   const fetchUsers = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/users');
+      const response = await axios.get('http://localhost:5001/users');
       setUsers(response.data);
       if (response.data.length > 0 && !selectedUserId) setSelectedUserId(response.data[0]._id);
     } catch (error) {
@@ -33,7 +33,7 @@ function App() {
 
   const fetchStudents = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/students');
+      const response = await axios.get('http://localhost:5001/students');
       setStudents(response.data);
       if (response.data.length > 0 && !selectedStudentId) setSelectedStudentId(response.data[0]._id);
     } catch (error) {
@@ -43,7 +43,7 @@ function App() {
 
   const fetchCourses = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/students/courses');
+      const response = await axios.get('http://localhost:5001/students/courses');
       setCourses(response.data);
       if (response.data.length > 0 && !selectedCourseId) setSelectedCourseId(response.data[0]._id);
     } catch (error) {
@@ -54,7 +54,7 @@ function App() {
   const handleAddUser = async () => {
     if (!name) return;
     try {
-      await axios.post('http://localhost:5000/users', { name });
+      await axios.post('http://localhost:5001/users', { name });
       setName('');
       fetchUsers();
     } catch (error) {
@@ -65,7 +65,7 @@ function App() {
   const handleAddPost = async () => {
     if (!postTitle || !selectedUserId) return;
     try {
-      await axios.post(`http://localhost:5000/users/${selectedUserId}/posts`, { title: postTitle });
+      await axios.post(`http://localhost:5001/users/${selectedUserId}/posts`, { title: postTitle });
       setPostTitle('');
       fetchUsers();
     } catch (error) {
@@ -76,7 +76,7 @@ function App() {
   const handleAddStudent = async () => {
     if (!studentName) return;
     try {
-      await axios.post('http://localhost:5000/students/student', { name: studentName });
+      await axios.post('http://localhost:5001/students/student', { name: studentName });
       setStudentName('');
       fetchStudents();
     } catch (error) {
@@ -87,7 +87,7 @@ function App() {
   const handleAddCourse = async () => {
     if (!courseTitle) return;
     try {
-      await axios.post('http://localhost:5000/students/course', { title: courseTitle });
+      await axios.post('http://localhost:5001/students/course', { title: courseTitle });
       setCourseTitle('');
       fetchCourses();
     } catch (error) {
@@ -98,7 +98,7 @@ function App() {
   const handleEnroll = async () => {
     if (!selectedStudentId || !selectedCourseId) return;
     try {
-      await axios.post('http://localhost:5000/students/enroll', { 
+      await axios.post('http://localhost:5001/students/enroll', { 
         studentId: selectedStudentId, 
         courseId: selectedCourseId 
       });
